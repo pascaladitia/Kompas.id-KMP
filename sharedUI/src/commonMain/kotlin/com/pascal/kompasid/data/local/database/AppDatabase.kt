@@ -6,20 +6,24 @@ import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.room.TypeConverters
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import com.pascal.kompasid.data.local.dao.FavoritesDao
 import com.pascal.kompasid.data.local.dao.ProfileDao
+import com.pascal.kompasid.data.local.entity.FavoritesEntity
+import com.pascal.kompasid.data.local.entity.ProfileEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import com.pascal.kompasid.data.local.entity.ProfileEntity
 
 @TypeConverters(Converters::class)
 @ConstructedBy(AppDatabaseConstructor::class)
 @Database(
     entities = [
-        ProfileEntity::class
+        ProfileEntity::class,
+        FavoritesEntity::class
     ], version = 1
 )
 abstract class AppDatabase : RoomDatabase(), DB {
     abstract fun profileDao(): ProfileDao
+    abstract fun favoritesDao(): FavoritesDao
     override fun clearAllTables(): Unit {}
 }
 
