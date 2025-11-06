@@ -1,6 +1,5 @@
 package com.pascal.kompasid.data.remote
 
-import android.util.Log
 import com.pascal.kompasid.utils.Constant.TIMEOUT
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
@@ -29,7 +28,7 @@ val client = HttpClient {
         level = LogLevel.ALL
         logger = object : Logger {
             override fun log(message: String) {
-                Log.e("Ktor Logging", message)
+                co.touchlab.kermit.Logger.e("Ktor Logging $message")
             }
         }
     }

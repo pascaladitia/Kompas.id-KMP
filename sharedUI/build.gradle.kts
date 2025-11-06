@@ -1,7 +1,6 @@
 
 import com.codingfeline.buildkonfig.compiler.FieldSpec
 import org.jetbrains.compose.ExperimentalComposeLibrary
-import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -12,8 +11,6 @@ plugins {
     alias(libs.plugins.room)
     alias(libs.plugins.ksp)
     alias(libs.plugins.buildKonfig)
-    alias(libs.plugins.google.service)
-    alias(libs.plugins.kotlinCocoapods)
 }
 
 kotlin {
@@ -24,26 +21,21 @@ kotlin {
         androidResources.enable = true
     }
 
-    iosArm64()
-    iosSimulatorArm64()
-
-    cocoapods {
-        name = "sharedUI"
-        version = "0.1.0"
-        summary = "Ecommerce KMP app"
-        homepage = "https://github.com/JetBrains/kotlin"
-        podfile = project.file("../iosApp/Podfile")
-        ios.deploymentTarget = "16.0"
-
-        framework {
-            baseName = "sharedUI"
+    listOf(
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "SharedUI"
             isStatic = true
         }
-
-        pod("FirebaseCore")
     }
 
     sourceSets {
+        val commonMain by getting {
+            resources.srcDir("src/commonMain/composeResources")
+        }
+
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.ui)
@@ -83,9 +75,6 @@ kotlin {
             implementation(libs.peekaboo.image.picker)
             implementation(libs.sqlite.bundled)
             implementation(libs.compose.webview.multiplatform)
-            implementation(libs.firebase.auth)
-            implementation(libs.firebase.app)
-            implementation(libs.firebase.firestore)
         }
 
         commonTest.dependencies {
@@ -104,26 +93,12 @@ kotlin {
             implementation(libs.androidx.preference.ktx)
             implementation(libs.room.runtime.android)
             implementation(libs.play.services.auth)
-            implementation(project.dependencies.platform(libs.firebase.bom))
         }
 
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
         }
 
-    }
-
-    targets
-        .withType<KotlinNativeTarget>()
-        .matching { it.konanTarget.family.isAppleFamily }
-        .configureEach {
-            binaries { framework { baseName = "SharedUI" } }
-        }
-
-    sourceSets {
-        val commonMain by getting {
-            resources.srcDir("src/commonMain/composeResources")
-        }
     }
 }
 

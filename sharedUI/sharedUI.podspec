@@ -1,20 +1,20 @@
 Pod::Spec.new do |spec|
-    spec.name                     = 'sharedUI'
+    spec.name                     = 'SharedUI'
     spec.version                  = '0.1.0'
     spec.homepage                 = 'https://github.com/JetBrains/kotlin'
     spec.source                   = { :http=> ''}
     spec.authors                  = ''
     spec.license                  = ''
-    spec.summary                  = 'Ecommerce KMP app'
-    spec.vendored_frameworks      = 'build/cocoapods/framework/sharedUI.framework'
+    spec.summary                  = 'Kompas.id KMP app'
+    spec.vendored_frameworks      = 'build/cocoapods/framework/SharedUI.framework'
     spec.libraries                = 'c++'
     spec.ios.deployment_target    = '16.0'
-    spec.dependency 'FirebaseCore'
                 
-    if !Dir.exist?('build/cocoapods/framework/sharedUI.framework') || Dir.empty?('build/cocoapods/framework/sharedUI.framework')
+                
+    if !Dir.exist?('build/cocoapods/framework/SharedUI.framework') || Dir.empty?('build/cocoapods/framework/SharedUI.framework')
         raise "
 
-        Kotlin framework 'sharedUI' doesn't exist yet, so a proper Xcode project can't be generated.
+        Kotlin framework 'SharedUI' doesn't exist yet, so a proper Xcode project can't be generated.
         'pod install' should be executed after running ':generateDummyFramework' Gradle task:
 
             ./gradlew :sharedUI:generateDummyFramework
@@ -28,12 +28,12 @@ Pod::Spec.new do |spec|
                 
     spec.pod_target_xcconfig = {
         'KOTLIN_PROJECT_PATH' => ':sharedUI',
-        'PRODUCT_MODULE_NAME' => 'sharedUI',
+        'PRODUCT_MODULE_NAME' => 'SharedUI',
     }
                 
     spec.script_phases = [
         {
-            :name => 'Build sharedUI',
+            :name => 'Build SharedUI',
             :execution_position => :before_compile,
             :shell_path => '/bin/sh',
             :script => <<-SCRIPT
